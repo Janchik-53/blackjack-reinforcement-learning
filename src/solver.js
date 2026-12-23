@@ -40,7 +40,9 @@ const Solver = (g => {
       return q[action];
     }
     const ev = mean(a => mean(b => mean(up =>
-      visit(a + b, a === 1 || b === 1, up, doubles))));
+      g.value(a + b, a === 1 || b === 1) === 21
+        ? 1.5 * stand(21, up, up === 1)
+        : visit(a + b, a === 1 || b === 1, up, doubles))));
     return {ev, states};
   }
   return { solve };

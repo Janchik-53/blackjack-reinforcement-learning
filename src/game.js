@@ -46,7 +46,8 @@ const Game = (() => {
       hasAce ||= card === 1;
     }
     const other = value(dealer, hasAce);
-    return stake * (other > 21 ? 1 : Math.sign(value(low, ace) - other));
+    const payout = value(a + b, a === 1 || b === 1) === 21 ? 1.5 : stake;
+    return payout * (other > 21 ? 1 : Math.sign(value(low, ace) - other));
   }
 
   return { STAND, HIT, DOUBLE, ranks, value, key, size, random, play };

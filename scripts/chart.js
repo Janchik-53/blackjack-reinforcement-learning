@@ -11,14 +11,14 @@ const series = ['false','true'].map(flag => {
 });
 const low = Math.floor(Math.min(...series.flat().map(p=>p[1]))*100);
 const x = n => 90 + (n-20000)/280000*810;
-const y = v => 285 - (100*v-low)/(-4-low)*180;
+const y = v => 285 - (100*v-low)/(-2-low)*180;
 let svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 350" font-family="Arial,sans-serif" fill="#d2dfde" font-size="15">
 <rect width="960" height="350" rx="18" fill="#122c30"/>
 <text x="34" y="46" font-size="26" fill="white" font-weight="bold">Expected return per hand</text>
 <text x="35" y="74">Mean of 10 training runs · exact policy evaluation</text>
 <text x="555" y="46" fill="#65e8c1">●  Hit / Stand</text>
 <text x="715" y="46" fill="#ffc277">●  Hit / Stand / Double</text>`;
-for(let i=low;i<=-4;i++){
+for(let i=low;i<=-2;i++){
   const h=y(i/100);
   svg+=`<path d="M90 ${h} H900" stroke="#375459"/><text x="32" y="${h+5}">${i}%</text>`;
 }

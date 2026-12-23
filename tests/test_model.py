@@ -26,7 +26,7 @@ class ModelTest(unittest.TestCase):
                 for a, b in zip(row['q'], model.optimal[s], strict=True):
                     self.assertAlmostEqual(a, b, places=12)
             naive = {key(s): int(s[0] < 17) for s in model.order}
-            self.assertAlmostEqual(model.evaluate(naive), -0.07929453168805717, places=12)
+            self.assertAlmostEqual(model.evaluate(naive), -0.05846773741067946, places=12)
 
     def test_training(self):
         model = Model()

@@ -45,8 +45,8 @@ def figure(data, optimal):
            '<text x="34" y="40" font-size="22" font-weight="bold">Expected return per initial bet</text>',
            '<text x="865" y="39" text-anchor="end">100 seeds · pointwise 95% intervals</text>']
     x = lambda n: 80 + (n-20000)/280000*765
-    y = lambda ev: 106 + (-3-ev)*26
-    for v in range(-4, -13, -2):
+    y = lambda ev: 106 + (-1-ev)*26
+    for v in range(-2, -11, -2):
         svg.append(f'<path d="M80 {y(v)}h765" stroke="#30474c"/><text x="30" y="{y(v)+5}">{v}%</text>')
     for n in (20, 100, 200, 300):
         svg.append(f'<text x="{x(n*1000)}" y="390" text-anchor="middle">{n}k</text>')

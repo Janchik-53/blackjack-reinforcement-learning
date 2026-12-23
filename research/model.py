@@ -51,7 +51,7 @@ class Model:
         for a, b, up in product(CARDS, repeat=3):
             total, soft = add(*add(0, False, a), b)
             if total == 21:
-                self.forced += stand(total, up) / 13**3
+                self.forced += 1.5 * stand(total, up) / 13**3
             else:
                 self.start[total, soft, up, doubles] += 1 / 13**3
         self.edges = {}

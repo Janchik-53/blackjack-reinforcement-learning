@@ -20,8 +20,12 @@ test('multiple aces and ace demotion', () => {
 test('dealer stands on soft 17 and ties push', () => {
   assert.equal(round([10,7,1,6], [STAND]), 0);
 });
-test('initial 21 pays one unit and ties a three-card 21', () => {
-  assert.equal(round([1,10,10,8], []), 1);
+test('only winning initial 21 pays 3:2, regardless of double rules', () => {
+  assert.equal(round([1,10,10,8], []), 1.5);
+  assert.equal(round([10,1,6,10,10], [], false), 1.5);
+  assert.equal(round([1,10,10,1], []), 0);
+  assert.equal(round([5,6,10,10,8], [HIT]), 1);
+  assert.equal(round([5,6,10,10,8], [DOUBLE]), 2);
   assert.equal(round([1,10,6,5,10], []), 0);
 });
 test('double forces exactly one draw and changes both reward signs', () => {
@@ -39,10 +43,10 @@ test('state distinguishes availability of double', () => {
 });
 test('known EVs and replay of the optimal policy', () => {
   const optimal = solve(false);
-  assert.ok(Math.abs(optimal.ev + 0.04655597706669757) < 1e-12);
-  assert.ok(Math.abs(solve(false, (_,t) => +(t<17)).ev + 0.07929453168805718) < 1e-12);
+  assert.ok(Math.abs(optimal.ev + 0.025729182789319845) < 1e-12);
+  assert.ok(Math.abs(solve(false, (_,t) => +(t<17)).ev + 0.05846773741067946) < 1e-12);
   const extended = solve(true);
-  assert.ok(extended.ev > optimal.ev);
+  assert.ok(Math.abs(extended.ev + 0.01319795435278143) < 1e-12);
   assert.equal(extended.states.get(key(11,false,6,true)).action, DOUBLE);
   assert.equal(solve(true, id => extended.states.get(id).action).ev, extended.ev);
 });

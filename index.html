@@ -48,7 +48,7 @@
 <p>Each run trains a fresh agent. Exploration falls linearly from 20% to 2%. At each checkpoint the solver averages over all possible draws with exploration off. Returns are measured per initial unit. The gap is in percentage points.</p>
 <p>Shared MC pools Hit and Stand samples across both stages. Its visit counts include both stages. SARSA learns from the next sampled action and Q-learning uses the best available next estimate.</p>
 <p>The naive policy hits below 17. The optimal policy maximizes expected return at every decision. The table shows learned action values from training alongside exact values assuming optimal continuation.</p>
-<p>Cards are drawn with replacement. The dealer stands on soft 17. All 21s stand automatically and pay even money on a win. Doubling, when enabled, is limited to the first decision and forces one final card. No splits, insurance or surrender.</p>
+<p>Cards are drawn with replacement. The dealer stands on soft 17. All 21s stand automatically. A winning two-card 21 pays 3:2. Any dealer 21 pushes against a player 21. Doubling, when enabled, is limited to the first decision and forces one final card. No splits, insurance or surrender.</p>
 </section>
 </main>
 <script src="src/game.js"></script><script src="src/solver.js"></script>

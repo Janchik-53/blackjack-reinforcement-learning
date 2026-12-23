@@ -26,7 +26,7 @@ def train(seed, episodes, method):
         total, soft = add(*add(0, False, rng.choice(CARDS)), rng.choice(CARDS))
         up = rng.choice(CARDS)
         path = []
-        stake = 1
+        stake = 1.5 if total == 21 else 1
         while total < 21:
             state = (total, soft, up, not path)
             a = rng.randrange(2 + state[3]) if rng.random() < eps else greedy(state)
