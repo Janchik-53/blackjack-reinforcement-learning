@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blackjack Lab · Policy explorer</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript>Enable JavaScript to run the simulator.</noscript>
+<header><nav><b><i>♠</i> Blackjack Lab</b><a href="#method">How it works ↘</a></nav></header>
+<main>
+<section class="intro">
+<div><h1>Policy explorer</h1><p>Train an RL agent and compare its decisions with the exact solution.</p></div>
+<button id="download">Export CSV ↓</button>
+</section>
+<form id="settings">
+<label>Algorithm<select id="methodChoice"><option value="mc">Monte Carlo</option><option value="shared">Shared MC</option><option value="sarsa">SARSA</option><option value="qlearning">Q-learning</option></select></label>
+<label>Rule set<select id="rules"><option value="yes">Hit, stand & double</option><option value="no">Hit & stand</option></select></label>
+<label>Training episodes<select id="budget"><option value="20000">20,000</option><option selected value="300000">300,000</option><option value="1000000">1,000,000</option></select></label>
+<label>Seed<input id="seed" type="number" min="0" max="4294967295" required value="42"></label>
+<button class="primary">▶ &nbsp; Run experiment</button>
+</form>
+<p hidden id="pending" role="status">Settings changed. Run the experiment to update the results.</p>
+<div class="chart">
+<div class="row"><h2>Expected return</h2><small id="status"></small></div>
+<div class="metrics">
+<div><span id="methodLabel">Agent</span><strong id="mc"></strong></div>
+<div>Optimal<strong id="opt"></strong></div>
+<div>Naive<strong id="base"></strong></div>
+<div>Gap to optimal<strong id="gap"></strong></div>
+</div>
+<svg id="plot" role="img" aria-label="Expected return by training episode"></svg>
+<div class="caption">Training episodes</div>
+</div>
+<section class="row title"><h2>Decision map</h2><select aria-label="Player hand" id="hand"></select></section>
+<div class="split">
+<section class="panel">
+<div class="row"><b>Dealer upcard</b><select id="view" aria-label="Strategy"><option>Learned</option><option>Optimal</option></select></div>
+<div id="matrix"></div>
+<div class="legend"><span>H &nbsp; Hit</span><span>S &nbsp; Stand</span><span id="doubleLegend">D &nbsp; Double</span><span>• &nbsp; Disagreement</span></div>
+</section>
+<aside class="panel"><div id="detail"></div>
+<p>Select a cell to inspect the player's total against the dealer. A dot marks a different decision from the optimal policy.</p></aside>
+</div>
+<section id="method">
+<h2>How it works</h2>
+<p>Each run trains a fresh agent. Exploration falls linearly from 20% to 2%. At each checkpoint the solver averages over all possible draws with exploration off. Returns are measured per initial unit. The gap is in percentage points.</p>
+<p>Shared MC pools Hit and Stand samples across both stages. Its visit counts include both stages. SARSA learns from the next sampled action and Q-learning uses the best available next estimate.</p>
+<p>The naive policy hits below 17. The optimal policy maximizes expected return at every decision. The table shows learned action values from training alongside exact values assuming optimal continuation.</p>
+<p>Cards are drawn with replacement. The dealer stands on soft 17. All 21s stand automatically and pay even money on a win. Doubling, when enabled, is limited to the first decision and forces one final card. No splits, insurance or surrender.</p>
+</section>
+</main>
+<script src="src/game.js"></script><script src="src/solver.js"></script>
+<script src="src/agent.js"></script><script src="src/ui.js"></script>
+</body></html>
